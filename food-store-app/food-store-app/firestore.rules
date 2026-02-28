@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && request.auth.email == 'admin@foodstore.com';
+    }
+    
+    function isUser(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+    
+    function isApprovedShopkeeper() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/shopkeepers/$(request.auth.uid)).data.status == 'approved';
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isUser(userId) || isAdmin();
+    }
+    
+    // Shopkeepers collection
+    match /shopkeepers/{shopkeeperId} {
+      allow read: if true;
+      allow write: if isUser(shopkeeperId) || isAdmin();
+    }
+    
+    // Products collection
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isApprovedShopkeeper();
+      allow update, delete: if isApprovedShopkeeper() && 
+        resource.data.shopkeeperId == request.auth.uid || isAdmin();
+    }
+    
+    // Orders collection
+    match /orders/{orderId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.shopkeeperId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && (
+        resource.data.shopkeeperId == request.auth.uid ||
+        isAdmin()
+      );
+    }
+    
+    // Cart collection
+    match /cart/{cartId} {
+      allow read, write: if isAuthenticated() && 
+        resource.data.userId == request.auth.uid;
+    }
+  }
+}

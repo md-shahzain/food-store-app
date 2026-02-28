@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - FoodStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">FoodStore</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+        </div>
+    </nav>
+
+    <div class="form-container">
+        <h2 class="text-center mb-2">Create Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="role">I want to sign up as</label>
+                <select id="role" required>
+                    <option value="user">Customer</option>
+                    <option value="shopkeeper">Shopkeeper</option>
+                </select>
+            </div>
+
+            <!-- Common Fields -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <!-- Shopkeeper Fields (initially hidden) -->
+            <div id="shopkeeper-fields" class="hidden">
+                <div class="form-group">
+                    <label for="shopName">Shop Name</label>
+                    <input type="text" id="shopName">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="address">Shop Address</label>
+                    <textarea id="address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="shopLogo">Shop Logo</label>
+                    <input type="file" id="shopLogo" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="description">Shop Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="businessCategory">Business Category</label>
+                    <select id="businessCategory">
+                        <option value="restaurant">Restaurant</option>
+                        <option value="bakery">Bakery</option>
+                        <option value="grocery">Grocery Store</option>
+                        <option value="cafe">Cafe</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+        </form>
+        <p class="text-center mt-1">
+            Already have an account? <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script type="module" src="auth.js"></script>
+</body>
+</html>
